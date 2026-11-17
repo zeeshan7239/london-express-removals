@@ -16,6 +16,7 @@ export const metadata = {
     title: 'Removals London — Man & Van from £130 | London Express Removals',
     description: 'Removals across London from £130 for the first two hours, then charged by the hour. Same-day available, no hidden fees.',
     url: '/',
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'London Express Removals' }],
   },
 };
 

@@ -10,6 +10,7 @@ export const metadata = {
     title: 'About Us — London\'s Trusted Man & Van Service | London Express Removals',
     description: 'Meet the team behind hundreds of London moves. Professional, transparent pricing, same-day availability across all London boroughs.',
     url: '/about',
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'London Express Removals' }],
   },
 };
 

@@ -39,6 +39,14 @@ next-env.d.ts
 # Zip files
 *.zip
 *.tar.gz
-*.7z*.zip
+*.7z
 *.rar
-*.rar
+
+# More env files (never commit secrets)
+.env.*
+!.env.example.template
+
+# Working / preview / review files
+*review*.md
+batch*-*.md
+*.preview.*

@@ -41,8 +41,19 @@ export async function POST(req) {
 
     const quote = await Quote.create(payload);
 
-    sendQuoteEmails(quote).catch((e) => console.error('Email error:', e.message));
-    sendWhatsAppNotification(quote).catch((e) => console.error('WA error:', e.message));
+    // Await every notification (a function can be frozen once the response is sent).
+    // A failed email or WhatsApp is logged with the booking ID and never fails the booking.
+    const ref = String(quote._id);
+    await Promise.allSettled([
+      (async () => {
+        try { await sendQuoteEmails(quote); }
+        catch (e) { console.error(`❌ Email error [ref ${ref}]:`, e.message); }
+      })(),
+      (async () => {
+        try { await sendWhatsAppNotification(quote); }
+        catch (e) { console.error(`❌ WhatsApp error [ref ${ref}]:`, e.message); }
+      })(),
+    ]);
 
     return NextResponse.json({
       success: true,

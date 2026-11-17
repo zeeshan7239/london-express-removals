@@ -33,7 +33,7 @@ export async function generateMetadata({ params }) {
       title: location.title,
       description: location.description,
       url: path,
-      images: [{ url: '/hero-van.webp', width: 1536, height: 1024, alt: `${siteConfig.name} van` }],
+      images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: siteConfig.name }],
     },
   };
 }
@@ -85,8 +85,22 @@ export default async function LocationPage({ params }) {
     })),
   };
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.url },
+      { '@type': 'ListItem', position: 2, name: 'Locations', item: `${siteConfig.url}/locations` },
+      { '@type': 'ListItem', position: 3, name: location.name, item: `${siteConfig.url}/locations/${location.slug}` },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
@@ -102,6 +116,17 @@ export default async function LocationPage({ params }) {
         title={location.hero.title}
         subtitle={location.hero.subtitle}
       />
+
+      {/* Breadcrumb (matches the BreadcrumbList schema) */}
+      <nav aria-label="Breadcrumb" className="bg-white border-b border-ink-100">
+        <ol className="container-wide flex flex-wrap items-center gap-x-2 py-3 text-sm text-ink-500">
+          <li><Link href="/" className="hover:text-ember-600">Home</Link></li>
+          <li aria-hidden="true">/</li>
+          <li><Link href="/locations" className="hover:text-ember-600">Locations</Link></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="font-semibold text-ink-800">{location.name}</li>
+        </ol>
+      </nav>
 
       {/* Highlights bar (no rating claims) */}
       <section className="bg-ember-500 text-white py-4">

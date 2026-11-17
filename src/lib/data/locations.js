@@ -12,6 +12,7 @@
 export const locations = [
   {
     slug: 'camden',
+    relatedPosts: ['moving-to-camden-the-complete-2026-area-guide', 'how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Camden",
     title: "Removals Camden | Man & Van NW1 from £130",
     description: "Man and van removals in Camden from £130 for the first two hours, then hourly. Flats and houses across NW1, NW3 and NW5. Get your instant quote.",
@@ -59,6 +60,7 @@ export const locations = [
   },
   {
     slug: 'hackney',
+    relatedPosts: ['moving-to-hackney-the-complete-2026-area-guide', 'how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Hackney",
     title: "Removals Hackney | Man & Van E8 from £130",
     description: "Man and van removals in Hackney from £130 for the first two hours, then hourly. Flats and houses across E8, E9, E5 and N16. Get your instant quote.",
@@ -106,6 +108,7 @@ export const locations = [
   },
   {
     slug: 'islington',
+    relatedPosts: ['moving-to-islington-the-complete-2026-area-guide', 'how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Islington",
     title: "Removals Islington | Man & Van N1 from £130",
     description: "Man and van removals in Islington from £130 for the first two hours, then hourly. Flats and houses across N1, N5, N7 and N19. Get your instant quote.",
@@ -151,6 +154,7 @@ export const locations = [
   },
   {
     slug: 'wandsworth',
+    relatedPosts: ['moving-to-wandsworth-the-complete-2026-area-guide', 'how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Wandsworth",
     title: "Removals Wandsworth | Man & Van SW18 from £130",
     description: "Removals in Wandsworth with a man and van from £130 for the first two hours, then hourly. Flats and houses across SW18, SW11 and SW17. Get a quote online.",
@@ -196,6 +200,7 @@ export const locations = [
   },
   {
     slug: 'brixton',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Brixton",
     title: "Removals Brixton | Man & Van SW9 from £130",
     description: "Removals in Brixton with a man and van from £130 for the first two hours, then hourly. Flats and houses across SW9 and SW2. Get an instant quote online.",
@@ -218,7 +223,7 @@ export const locations = [
     faqs: [
       {
         q: "How much does a man and van cost in Brixton?",
-        a: "Prices start from £130, which covers the first two hours with one mover and a van, and extra time is charged by the hour. Two or three movers cost more. The final cost also depends on how long the move takes, floors and lift access, and the distance between the two addresses. A long carry from the van to your door can add time in busy parts of Brixton. Your instant quote shows your price before you book.",
+        a: "Prices start from £130, which covers the first two hours with one mover and a van, and extra time is charged by the hour. 2 Men or 3 Men cost more. The final cost also depends on how long the move takes, floors and lift access, and the distance between the two addresses. A long carry from the van to your door can add time in busy parts of Brixton. Your instant quote shows your price before you book.",
       },
       {
         q: "Do you do same-day removals in Brixton?",
@@ -241,6 +246,7 @@ export const locations = [
   },
   {
     slug: 'clapham',
+    relatedPosts: ['moving-to-clapham-the-complete-2026-area-guide', 'how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Clapham",
     title: "Removals Clapham | Man & Van SW4 from £130",
     description: "Man and van removals in Clapham from £130 for the first two hours, then hourly. Flats and houses across SW4, SW11 and SW12. Get your instant quote.",
@@ -286,6 +292,7 @@ export const locations = [
   },
   {
     slug: 'greenwich',
+    relatedPosts: ['moving-to-greenwich-the-complete-2026-area-guide', 'how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Greenwich",
     title: "Removals Greenwich | Man & Van SE10 from £130",
     description: "Removals in Greenwich with a man and van from £130 for the first two hours, then hourly. Flats and houses in SE10, SE3 and SE18. Book an instant quote.",
@@ -331,6 +338,7 @@ export const locations = [
   },
   {
     slug: 'croydon',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Croydon",
     title: "Removals Croydon | Man & Van CR0 from £130",
     description: "Man and van removals in Croydon from £130 for the first two hours, then hourly. Flats and houses across CR0, CR2, CR7 and CR8. Get an instant quote.",
@@ -376,6 +384,7 @@ export const locations = [
   },
   {
     slug: 'stratford',
+    relatedPosts: ['moving-to-stratford-the-complete-2026-area-guide', 'how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Stratford",
     title: "Removals Stratford | Man & Van E15 from £130",
     description: "Man and van removals in Stratford from £130 for the first two hours, then hourly. Flats and houses across E15, E7, E13 and E20. Get your instant quote.",
@@ -421,6 +430,7 @@ export const locations = [
   },
   {
     slug: 'shoreditch',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Shoreditch",
     title: "Removals Shoreditch | Man & Van E1 from £130",
     description: "Man and van removals in Shoreditch from £130 for the first two hours, then hourly. Flats and lofts across E1, E2, EC2A and N1. Get an instant quote.",
@@ -466,6 +476,7 @@ export const locations = [
   },
   {
     slug: 'romford',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Romford",
     title: "Removals Romford | Man & Van RM1 from £130",
     description: "Man and van removals in Romford from £130 for the first two hours, then hourly. Flats and houses across RM1, RM2, RM5, RM11, RM14. Instant quote.",
@@ -511,6 +522,7 @@ export const locations = [
   },
   {
     slug: 'barking',
+    relatedPosts: ['moving-to-barking-the-complete-2026-area-guide', 'how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Barking",
     title: "Removals Barking | Man & Van IG11 from £130",
     description: "Man and van removals in Barking from £130 for the first two hours, then hourly. Houses and flats across IG11 and Dagenham. Get an instant quote online.",
@@ -556,6 +568,7 @@ export const locations = [
   },
   {
     slug: 'barnet',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Barnet",
     title: "Removals Barnet | Man & Van EN5 from £130",
     description: "Man and van removals in Barnet from £130 for the first two hours, then hourly. Flats and houses across EN5, N3, N12, NW4 and NW7. Get an instant quote.",
@@ -601,6 +614,7 @@ export const locations = [
   },
   {
     slug: 'bexley',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Bexley",
     title: "Removals Bexley | Man & Van DA5 from £130",
     description: "Man and van removals in Bexley from £130 for the first two hours, then hourly. Flats and houses across DA5, DA6, DA14 and DA16. Get an instant quote.",
@@ -646,6 +660,7 @@ export const locations = [
   },
   {
     slug: 'wembley',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Wembley",
     title: "Removals Wembley | Man & Van HA9 from £130",
     description: "Man and van removals in Wembley from £130 for the first two hours, then hourly. Flats and houses across HA9, HA0, NW10 and NW2. Get an instant quote.",
@@ -691,6 +706,7 @@ export const locations = [
   },
   {
     slug: 'bromley',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Bromley",
     title: "Removals Bromley | Man & Van BR1 from £130",
     description: "Man and van removals in Bromley from £130 for the first two hours, then hourly. Flats and houses across BR1 to BR7 and SE20. Get an instant quote online.",
@@ -736,6 +752,7 @@ export const locations = [
   },
   {
     slug: 'ealing',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Ealing",
     title: "Removals Ealing | Man & Van W5 from £130",
     description: "Man and van removals in Ealing from £130 for the first two hours, then hourly. Flats and houses across W5, W13, W7, UB1 and UB6. Get an instant quote.",
@@ -781,6 +798,7 @@ export const locations = [
   },
   {
     slug: 'enfield',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Enfield",
     title: "Removals Enfield | Man & Van EN1 from £130",
     description: "Man and van removals in Enfield from £130 for the first two hours, then hourly. Flats and houses across EN1, EN2, EN3, N9, N13, N14, N21. Instant quote.",
@@ -826,6 +844,7 @@ export const locations = [
   },
   {
     slug: 'hammersmith',
+    relatedPosts: ['moving-to-fulham-the-complete-2026-area-guide', 'how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Hammersmith & Fulham",
     title: "Removals Hammersmith & Fulham | Man & Van W6 from £130",
     description: "Man and van removals in Hammersmith and Fulham from £130 for the first two hours, then hourly. Homes across W6, W12, W14 and SW6. Get your instant quote.",
@@ -872,6 +891,7 @@ export const locations = [
   },
   {
     slug: 'tottenham',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Tottenham",
     title: "Removals Tottenham | Man & Van N17 from £130",
     description: "Man and van removals in Tottenham from £130 for the first two hours, then hourly. Flats and houses across N17, N15 and N22. Get an instant quote online.",
@@ -917,6 +937,7 @@ export const locations = [
   },
   {
     slug: 'harrow',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Harrow",
     title: "Removals Harrow | Man & Van HA1 from £130",
     description: "Removals in Harrow with a man and van from £130 for the first two hours, then hourly. Houses and flats across HA1, HA2, HA3 and HA5. Get a quote online.",
@@ -962,6 +983,7 @@ export const locations = [
   },
   {
     slug: 'hounslow',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Hounslow",
     title: "Removals Hounslow | Man & Van TW3 from £130",
     description: "Man and van removals in Hounslow from £130 for the first two hours, then hourly. Flats and houses across TW3, TW5, TW7, TW8 and W4. Get an instant quote.",
@@ -1007,6 +1029,7 @@ export const locations = [
   },
   {
     slug: 'kensington',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Kensington",
     title: "Removals Kensington | Man & Van W8 from £130",
     description: "Man and van removals in Kensington and Chelsea from £130 for the first two hours, then hourly. Flats and houses in W8, W11, W14 and SW3. Instant quote.",
@@ -1052,6 +1075,7 @@ export const locations = [
   },
   {
     slug: 'kingston',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Kingston",
     title: "Removals Kingston | Man & Van KT1 from £130",
     description: "Man and van removals in Kingston from £130 for the first two hours, then hourly. Flats and houses across KT1, KT2, KT3, KT5, KT6 and KT9. Instant quote.",
@@ -1097,6 +1121,7 @@ export const locations = [
   },
   {
     slug: 'lewisham',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Lewisham",
     title: "Removals Lewisham | Man & Van SE13 from £130",
     description: "Man and van removals in Lewisham from £130 for the first two hours, then hourly. Flats and houses across SE13, SE6 and SE4. Get your instant quote.",
@@ -1142,6 +1167,7 @@ export const locations = [
   },
   {
     slug: 'wimbledon',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Wimbledon",
     title: "Removals Wimbledon | Man & Van SW19 from £130",
     description: "Man and van removals in Wimbledon from £130 for the first two hours, then hourly. Flats and houses across SW19, SW20, SM4 and CR4. Get an instant quote.",
@@ -1187,6 +1213,7 @@ export const locations = [
   },
   {
     slug: 'ilford',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Ilford",
     title: "Removals Ilford | Man & Van IG1 from £130",
     description: "Man and van removals in Ilford from £130 for the first two hours, then hourly. Flats and houses across IG1, IG2, IG3, IG6 and IG8. Get an instant quote.",
@@ -1232,6 +1259,7 @@ export const locations = [
   },
   {
     slug: 'richmond',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Richmond",
     title: "Removals Richmond | Man & Van TW9 from £130",
     description: "Man and van removals in Richmond from £130 for the first two hours, then hourly. Flats and houses across TW9, TW10, TW1 and TW11. Get an instant quote.",
@@ -1277,6 +1305,7 @@ export const locations = [
   },
   {
     slug: 'peckham',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Peckham",
     title: "Removals Peckham | Man & Van SE15 from £130",
     description: "Man and van removals in Peckham from £130 for the first two hours, then hourly. Flats and houses across SE15, SE5 and SE22. Get an instant quote online.",
@@ -1322,6 +1351,7 @@ export const locations = [
   },
   {
     slug: 'sutton',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Sutton",
     title: "Removals Sutton | Man & Van SM1 from £130",
     description: "Man and van removals in Sutton from £130 for the first two hours, then hourly. Flats and houses across SM1, SM2, SM3, SM5 and SM6. Get an instant quote.",
@@ -1367,6 +1397,7 @@ export const locations = [
   },
   {
     slug: 'canary-wharf',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Canary Wharf",
     title: "Removals Canary Wharf | Man & Van E14 from £130",
     description: "Man and van removals in Canary Wharf from £130 for the first two hours, then hourly. Flats across E14 and the Isle of Dogs. Get an instant quote online.",
@@ -1412,6 +1443,7 @@ export const locations = [
   },
   {
     slug: 'walthamstow',
+    relatedPosts: ['moving-to-walthamstow-the-complete-2026-area-guide', 'how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Walthamstow",
     title: "Removals Walthamstow | Man & Van E17 from £130",
     description: "Man and van removals in Walthamstow from £130 for the first two hours, then hourly. Flats and houses across E17, E10, E11 and E4. Get your instant quote.",
@@ -1457,6 +1489,7 @@ export const locations = [
   },
   {
     slug: 'westminster',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Westminster",
     title: "Removals Westminster | Man & Van SW1 from £130",
     description: "Man and van removals in Westminster from £130 for the first two hours, then hourly. Flats and houses across SW1, W1, W2 and NW8. Get an instant quote.",
@@ -1504,6 +1537,7 @@ export const locations = [
   },
   {
     slug: 'uxbridge',
+    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Uxbridge",
     title: "Removals Uxbridge | Man & Van UB8 from £130",
     description: "Man and van removals in Uxbridge from £130 for the first two hours, then hourly. Flats and houses across UB8, UB10, UB7, UB3, HA4. Get an instant quote.",

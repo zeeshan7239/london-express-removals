@@ -26,6 +26,7 @@ export const metadata = {
     title: 'Moving Tips & London Area Guides | London Express Removals Blog',
     description: 'Practical moving advice from London\'s trusted removal service — packing tips, area guides, cost-saving checklists and more.',
     url: '/blog',
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'London Express Removals' }],
   },
 };
 

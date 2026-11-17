@@ -15,6 +15,19 @@ const formatDate = (d) => new Date(d).toLocaleDateString('en-GB', {
   day: 'numeric', month: 'short', year: 'numeric'
 });
 
+const formatTime12h = (t24) => {
+  if (!t24) return '';
+  const [h, m] = String(t24).split(':').map(Number);
+  if (Number.isNaN(h)) return String(t24);
+  return `${h % 12 === 0 ? 12 : h % 12}:${String(m || 0).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
+};
+
+const extraServices = (q) => {
+  const pd = q.propertyDetails || {};
+  return [pd.dismantling && 'Dismantling', pd.reassembly && 'Reassembly', pd.packingService && 'Packing service']
+    .filter(Boolean).join(', ');
+};
+
 const buildCompanyMessage = (q) => `🚚 *New ${q.kind === 'booking' ? 'Booking' : 'Quote Request'}*
 
 👤 *${q.customer.name}*
@@ -25,14 +38,14 @@ const buildCompanyMessage = (q) => `🚚 *New ${q.kind === 'booking' ? 'Booking'
 📍 *From:* ${q.pickup.postcode} (${q.pickup.floor || '—'})
 🏁 *To:* ${q.delivery.postcode} (${q.delivery.floor || '—'})
 📅 *Date:* ${formatDate(q.movingDate)}
-👷 *Movers:* ${q.moversNeeded}
-${q.estimatedPrice ? `💷 *Estimated:* £${q.estimatedPrice}\n` : ''}${q.notes ? `📝 *Notes:* ${q.notes}\n` : ''}
+${q.preferredTime ? `🕒 *Start time:* ${formatTime12h(q.preferredTime)}\n` : ''}👷 *Movers:* ${q.moversNeeded}
+${extraServices(q) ? `🛠 *Extras:* ${extraServices(q)}\n` : ''}${q.estimatedPrice ? `💷 *Estimated:* £${q.estimatedPrice}\n` : ''}${q.notes ? `📝 *Notes:* ${q.notes}\n` : ''}
 Ref: ${q._id}`;
 
 export const sendWhatsAppNotification = async (quote) => {
   const c = getClient();
   if (!c) {
-    console.log('⚠️  Twilio not configured — WhatsApp notification skipped');
+    console.log(`⚠️  Twilio not configured — WhatsApp notification skipped [ref ${quote._id}]`);
     return null;
   }
   try {
@@ -41,10 +54,10 @@ export const sendWhatsAppNotification = async (quote) => {
       to: process.env.COMPANY_WHATSAPP,
       body: buildCompanyMessage(quote),
     });
-    console.log(`📱 WhatsApp sent: ${msg.sid}`);
+    console.log(`📱 WhatsApp sent [ref ${quote._id}]: ${msg.sid}`);
     return msg;
   } catch (err) {
-    console.error('❌ WhatsApp error:', err.message);
+    console.error(`❌ WhatsApp error [ref ${quote._id}]:`, err.message);
     return null;
   }
 };
@@ -76,10 +89,10 @@ Ref: ${quote._id}`;
       to: `whatsapp:${phone}`,
       body,
     });
-    console.log(`📱 Customer WhatsApp sent: ${msg.sid}`);
+    console.log(`📱 Customer WhatsApp sent [ref ${quote._id}]: ${msg.sid}`);
     return msg;
   } catch (err) {
-    console.error('❌ Customer WhatsApp error:', err.message);
+    console.error(`❌ Customer WhatsApp error [ref ${quote._id}]:`, err.message);
     return null;
   }
 };

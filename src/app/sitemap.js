@@ -3,24 +3,28 @@ import { connectDB } from '@/lib/db/connect';
 import Blog from '@/lib/models/Blog';
 import { locations } from '@/lib/data/locations';
 
+// Last meaningful content update for the static pages (not "now" on every build).
+const CONTENT_UPDATED = new Date('2026-11-15');
+
 export default async function sitemap() {
   const base = [
-    { url: siteConfig.url, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${siteConfig.url}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${siteConfig.url}/services`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${siteConfig.url}/booking`, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${siteConfig.url}/custom-quote`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${siteConfig.url}/blog`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${siteConfig.url}/contact`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${siteConfig.url}/terms`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${siteConfig.url}/privacy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
+    { url: siteConfig.url, lastModified: CONTENT_UPDATED, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${siteConfig.url}/about`, lastModified: CONTENT_UPDATED, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteConfig.url}/services`, lastModified: CONTENT_UPDATED, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${siteConfig.url}/locations`, lastModified: CONTENT_UPDATED, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteConfig.url}/booking`, lastModified: CONTENT_UPDATED, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${siteConfig.url}/custom-quote`, lastModified: CONTENT_UPDATED, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteConfig.url}/blog`, lastModified: CONTENT_UPDATED, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${siteConfig.url}/contact`, lastModified: CONTENT_UPDATED, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${siteConfig.url}/terms`, lastModified: CONTENT_UPDATED, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${siteConfig.url}/privacy`, lastModified: CONTENT_UPDATED, changeFrequency: 'yearly', priority: 0.3 },
   ];
 
   // Add location pages
   locations.forEach((l) => {
     base.push({
       url: `${siteConfig.url}/locations/${l.slug}`,
-      lastModified: new Date(),
+      lastModified: CONTENT_UPDATED,
       changeFrequency: 'monthly',
       priority: 0.8,
     });

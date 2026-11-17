@@ -28,10 +28,19 @@ export async function POST(req, { params }) {
     };
     await quote.save();
 
-    sendQuoteAcceptedEmail(quote, message, quote.estimatedPrice)
-      .catch((e) => console.error('Accept email error:', e.message));
-    sendCustomerConfirmationWhatsApp(quote, quote.estimatedPrice)
-      .catch((e) => console.error('Accept WhatsApp error:', e.message));
+    // Await both (a function can be frozen once the response is sent). Failures are
+    // logged with the booking ID and never fail the acceptance.
+    const ref = String(quote._id);
+    await Promise.allSettled([
+      (async () => {
+        try { await sendQuoteAcceptedEmail(quote, message, quote.estimatedPrice); }
+        catch (e) { console.error(`❌ Accept email error [ref ${ref}]:`, e.message); }
+      })(),
+      (async () => {
+        try { await sendCustomerConfirmationWhatsApp(quote, quote.estimatedPrice); }
+        catch (e) { console.error(`❌ Accept WhatsApp error [ref ${ref}]:`, e.message); }
+      })(),
+    ]);
 
     return NextResponse.json({ success: true, message: 'Quote accepted, customer notified', quote });
   } catch (err) {

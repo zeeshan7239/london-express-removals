@@ -14,6 +14,7 @@ export const metadata = {
     title: 'Removal Services London | House, Flat & Office Moves',
     description: 'Removal services across London. From £130 for the first two hours, then charged by the hour. Same-day available.',
     url: '/services',
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'London Express Removals' }],
   },
 };
 

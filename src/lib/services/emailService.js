@@ -46,53 +46,78 @@ const buildFrom = () => {
   return `${name} <${address}>`;
 };
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const isRateLimited = (error) =>
+  error?.statusCode === 429 ||
+  error?.name === 'rate_limit_exceeded' ||
+  /too many requests|rate limit/i.test(error?.message || '');
+
 /**
  * Core send function — used by every other helper.
- * Returns the Resend response on success, null on failure (so callers can
- * fire-and-forget without unhandled rejections killing the request).
+ * Returns the Resend response on success, null on failure. It never throws, so a
+ * failed email can never fail a booking. A 429 (Resend allows about 2 requests
+ * per second) is retried once after a short delay. `ref` (booking/quote ID) is
+ * added to every log line so a failure can be traced.
  */
-export const sendEmail = async ({ to, subject, html, text }) => {
+export const sendEmail = async ({ to, subject, html, text, ref }) => {
+  const tag = ref ? ` [ref ${ref}]` : '';
+  if (!to || (Array.isArray(to) && to.length === 0)) {
+    console.error(`❌ Email not sent${tag}: no recipient address for "${subject}"`);
+    return null;
+  }
   try {
     const client = getResend();
-    const { data, error } = await client.emails.send({
+    const payload = {
       from: buildFrom(),
       to: Array.isArray(to) ? to : [to],
       subject,
       html,
       text: text || subject,
-    });
+    };
+
+    let { data, error } = await client.emails.send(payload);
+
+    if (error && isRateLimited(error)) {
+      console.warn(`⚠️ Resend rate limit${tag} — retrying once in 1.2s`);
+      await sleep(1200);
+      ({ data, error } = await client.emails.send(payload));
+    }
 
     if (error) {
-      console.error('❌ Resend error:', error.message || JSON.stringify(error));
+      console.error(`❌ Resend error${tag} (to ${to}):`, error.message || JSON.stringify(error));
       return null;
     }
 
-    console.log(`✅ Email sent to ${to} — id: ${data?.id}`);
+    console.log(`✅ Email sent to ${to}${tag} — id: ${data?.id}`);
     return data;
   } catch (err) {
-    console.error('❌ Email error:', err.message);
+    console.error(`❌ Email error${tag}:`, err.message);
     return null;
   }
 };
 
 /**
- * Send two emails in parallel when a new quote/booking comes in:
- *   1. Notification to the company (admin sees it in the inbox)
- *   2. Confirmation to the customer (they know we received it)
+ * Notify the owner and confirm to the customer when a new quote/booking comes in.
+ * Sent one after the other (owner first) with a short gap, so the two requests
+ * never hit Resend's rate limit at the same moment.
  */
 export const sendQuoteEmails = async (quote) => {
-  await Promise.all([
-    sendEmail({
-      to: process.env.COMPANY_EMAIL,
-      subject: `🚚 ${quote.kind === 'booking' ? 'New Booking' : 'New Quote Request'}${quote.flatPack?.required ? ' [Flat-Pack Assembly – Custom Quote Required]' : ''} — ${quote.customer.name}`,
-      html: quoteRequestCompanyTemplate(quote),
-    }),
-    sendEmail({
-      to: quote.customer.email,
-      subject: 'We received your request — London Express Removals',
-      html: quoteConfirmationCustomerTemplate(quote),
-    }),
-  ]);
+  const ref = String(quote._id);
+  const owner = await sendEmail({
+    to: process.env.COMPANY_EMAIL,
+    subject: `🚚 ${quote.kind === 'booking' ? 'New Booking' : 'New Quote Request'}${quote.flatPack?.required ? ' [Flat-Pack Assembly – Custom Quote Required]' : ''} — ${quote.customer.name}`,
+    html: quoteRequestCompanyTemplate(quote),
+    ref,
+  });
+  await sleep(600);
+  const customer = await sendEmail({
+    to: quote.customer.email,
+    subject: 'We received your request — London Express Removals',
+    html: quoteConfirmationCustomerTemplate(quote),
+    ref,
+  });
+  return { owner: !!owner, customer: !!customer };
 };
 
 export const sendWelcomeEmail = async (user) =>
@@ -114,6 +139,7 @@ export const sendQuoteAcceptedEmail = async (quote, message, price) =>
     to: quote.customer.email,
     subject: '✅ Your move is confirmed — London Express Removals',
     html: quoteAcceptedTemplate(quote, message, price),
+    ref: String(quote._id),
   });
 
 export const sendQuoteRejectedEmail = async (quote, message) =>
@@ -121,10 +147,12 @@ export const sendQuoteRejectedEmail = async (quote, message) =>
     to: quote.customer.email,
     subject: 'About your quote request — London Express Removals',
     html: quoteRejectedTemplate(quote, message),
+    ref: String(quote._id),
   });
 export const sendAssemblyQuoteEmail = async (quote) =>
   sendEmail({
     to: quote.customer.email,
     subject: 'Your flat-pack assembly quotation — London Express Removals',
     html: assemblyQuoteTemplate(quote),
+    ref: String(quote._id),
   });
