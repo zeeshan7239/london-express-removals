@@ -200,7 +200,7 @@ export const locations = [
   },
   {
     slug: 'brixton',
-    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
+    relatedPosts: ['moving-to-brixton-the-complete-2026-area-guide', 'how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Brixton",
     title: "Removals Brixton | Man & Van SW9 from £130",
     description: "Removals in Brixton with a man and van from £130 for the first two hours, then hourly. Flats and houses across SW9 and SW2. Get an instant quote online.",
@@ -1121,7 +1121,7 @@ export const locations = [
   },
   {
     slug: 'lewisham',
-    relatedPosts: ['how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
+    relatedPosts: ['moving-to-lewisham-the-complete-2026-area-guide', 'how-to-pack-for-a-move-the-complete-2026-guide', 'how-much-does-a-man-and-van-cost-in-london-2026-price-guide'],
     name: "Lewisham",
     title: "Removals Lewisham | Man & Van SE13 from £130",
     description: "Man and van removals in Lewisham from £130 for the first two hours, then hourly. Flats and houses across SE13, SE6 and SE4. Get your instant quote.",
