@@ -1,12 +1,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, Phone, ArrowUp } from 'lucide-react';
 import { siteConfig } from '@/lib/utils/siteConfig';
 
 export default function FloatingButtons() {
   const [showTop, setShowTop] = useState(false);
+  const [formInView, setFormInView] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 600);
@@ -14,8 +17,19 @@ export default function FloatingButtons() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Hide these buttons while the homepage quote form is on screen so they never
+  // sit on top of the form text or its main button. Pages without the form are unaffected.
+  useEffect(() => {
+    setFormInView(false);
+    const el = document.getElementById('quote-form');
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(([entry]) => setFormInView(entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [pathname]);
+
   return (
-    <div className="fixed bottom-5 right-5 z-30 flex flex-col gap-2.5">
+    <div className={`fixed bottom-5 right-5 z-30 flex flex-col gap-2.5 transition-opacity duration-200 ${formInView ? 'opacity-0 pointer-events-none' : ''}`}>
       <AnimatePresence>
         {showTop && (
           <motion.button

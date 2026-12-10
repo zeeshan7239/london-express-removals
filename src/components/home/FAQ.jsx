@@ -1,63 +1,44 @@
-'use client';
+import { ChevronDown } from 'lucide-react';
+import { siteConfig } from '@/lib/utils/siteConfig';
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Plus } from 'lucide-react';
-
+// No FAQPage schema on the homepage (by design).
 const faqs = [
-  { q: 'How quickly can you move me?',
-    a: 'Same-day moves are possible in many cases. Book through our site and we\'ll confirm availability within 30 minutes during business hours.' },
-  { q: 'How do you ensure my belongings are handled carefully?',
-    a: 'Our experienced team uses professional moving equipment, blankets, and straps to protect your items throughout every move. We treat your belongings as if they were our own.' },
-  { q: 'Do you charge extra for stairs or no lift?',
-    a: 'There is a small surcharge for moves above the 2nd floor without lift access. The adjustment is already included in your final quoted price — you\'ll never see a surprise on the day.' },
-  { q: 'What if my move takes longer than expected?',
-    a: 'You only pay for the time you use. Additional hours are charged at a clear hourly rate which you\'ll see before booking. No rushing, no surprises.' },
-  { q: 'Do you cover the whole UK, not just London?',
-    a: 'Yes — we cover London and nationwide UK. For longer-distance moves, please request a custom quote and we\'ll come back within 30 minutes during business hours.' },
-  { q: 'Do you provide packing materials?',
-    a: 'Yes — we can supply boxes, bubble wrap, and tape. You can add packing materials directly in the booking form or request them with your custom quote.' },
+  { q: 'How much does a removal cost?',
+    a: 'Prices start from £130, which covers the first two hours with one mover and a van, and extra time is charged by the hour. The final cost depends on the number of movers, how long the move takes, floors and lift access, and the distance. Enter your postcodes in the instant quote to see your price before you book.' },
+  { q: 'Can you move me today?',
+    a: 'Same-day moves are available when we have a team free. The booking form shows the earliest time left today.' },
+  { q: 'Which areas do you cover?',
+    a: 'We cover London and the area inside the M25. For a move outside that, use the custom quote form, or message or call us.' },
+  { q: 'How many movers do I need?',
+    a: 'You can choose 1 Man, 2 Men or 3 Men in the booking form. A studio or one-bedroom flat may be fine with one mover and a van, and a family house usually needs two or three. If you are unsure, pick Not Sure and we will advise.' },
+  { q: 'How do I book?',
+    a: 'Enter your pick-up and delivery postcodes, choose a date and time, and see your price. Then add your details, verify your email if you are booking as a guest, and submit. We confirm your slot by email.' },
 ];
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
-
 export default function FAQ() {
-  const [openIdx, setOpenIdx] = useState(0);
   return (
-    <section className="py-20 lg:py-28 bg-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+    <section className="py-14 lg:py-24 bg-ink-50">
       <div className="container-wide max-w-3xl">
-        <div className="text-center mb-12">
+        <div className="text-center mb-8 lg:mb-12">
           <div className="section-eyebrow mb-3 mx-auto">FAQ</div>
           <h2 className="heading-display text-3xl lg:text-4xl mb-3">Frequently asked questions</h2>
-          <p className="text-ink-600">Can't find the answer? <a href="tel:+447459180023" className="text-ember-600 font-semibold hover:underline">Call us</a> or use WhatsApp.</p>
+          <p className="text-ink-600">
+            Can&apos;t find the answer?{' '}
+            <a href={`tel:${siteConfig.phoneRaw}`} className="text-ember-600 font-semibold hover:underline">Call us</a>{' '}
+            or use WhatsApp.
+          </p>
         </div>
         <div className="space-y-3">
-          {faqs.map((f, i) => (
-            <div key={i} className={`rounded-2xl border-2 transition ${openIdx === i ? 'border-ember-500 bg-ember-50' : 'border-ink-100 bg-white hover:border-ink-200'}`}>
-              <button onClick={() => setOpenIdx(openIdx === i ? -1 : i)} className="w-full px-5 py-4 flex items-center justify-between text-left">
+          {faqs.map((f) => (
+            <details key={f.q} className="group rounded-2xl border-2 border-ink-100 bg-white open:border-ember-500 open:bg-ember-50 transition">
+              <summary className="flex items-center justify-between gap-3 px-5 py-4 cursor-pointer list-none">
                 <span className="font-display font-bold text-base">{f.q}</span>
-                <div className={`w-7 h-7 rounded-full flex items-center justify-center transition ${openIdx === i ? 'bg-ember-500 rotate-45' : 'bg-ink-100'}`}>
-                  <Plus className={`w-3.5 h-3.5 ${openIdx === i ? 'text-white' : 'text-ink-600'}`} />
-                </div>
-              </button>
-              <AnimatePresence initial={false}>
-                {openIdx === i && (
-                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }} className="overflow-hidden">
-                    <div className="px-5 pb-5 text-ink-700 leading-relaxed">{f.a}</div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+                <span className="w-7 h-7 rounded-full bg-ink-100 group-open:bg-ember-500 flex items-center justify-center transition shrink-0">
+                  <ChevronDown className="w-3.5 h-3.5 text-ink-600 group-open:text-white group-open:rotate-180 transition-transform" />
+                </span>
+              </summary>
+              <div className="px-5 pb-5 text-ink-700 leading-relaxed">{f.a}</div>
+            </details>
           ))}
         </div>
       </div>

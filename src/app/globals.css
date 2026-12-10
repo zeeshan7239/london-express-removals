@@ -74,6 +74,28 @@ body {
    smoothly via JS (scrollBy), so UX is unchanged. */
 [aria-label="Customer reviews"] { scroll-behavior: auto; }
 
+/* Moving-date field: iOS Safari ignores the width of date inputs and pushes them past the
+   card edge unless the native look is reset. Scoped to the homepage form field only. */
+.date-field {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 3rem;
+  text-align: left;
+}
+.date-field::-webkit-date-and-time-value { text-align: left; }
+.date-placeholder { display: none; }
+/* Touch screens only: hide the native empty value (dd/mm/yyyy) and show "Choose a date" instead.
+   Desktop keeps the normal date entry. */
+@media (hover: none) {
+  .date-field.date-empty { color: transparent; }
+  .date-field.date-empty::-webkit-datetime-edit { color: transparent; }
+  .date-placeholder { display: block; }
+}
+
 .bg-grid-dark {
   background-image:
     linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),

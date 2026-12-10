@@ -82,13 +82,13 @@ export default function HeroBookingForm() {
   const label = 'text-xs font-semibold text-ink-600 mb-2 flex items-center gap-2';
 
   return (
-    <form onSubmit={submit} className="relative bg-white text-ink-900 rounded-3xl shadow-pop p-5 sm:p-6 lg:p-7 w-full" noValidate>
+    <form id="quote-form" onSubmit={submit} className="relative bg-white text-ink-900 rounded-3xl shadow-pop p-5 sm:p-6 lg:p-7 w-full min-w-0 scroll-mt-24" noValidate>
       <div className="mb-4">
         <div className="text-xs uppercase tracking-widest text-ember-600 font-bold">Instant quote</div>
         <h2 className="font-display font-extrabold text-xl sm:text-2xl leading-tight">Book your move in 60 seconds</h2>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-4 min-w-0">
         <div>
           <label htmlFor="hero-type" className={label}><Home className="w-3.5 h-3.5 text-ember-500" /> What are you moving?</label>
           <select id="hero-type" value={movingType} onChange={(e) => setMovingType(e.target.value)} className="input-field">
@@ -96,7 +96,7 @@ export default function HeroBookingForm() {
           </select>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
           <PostcodeAutocomplete id="hero-pickup" label="Pick-up postcode" icon={MapPin} value={pickup.postcode} areaStatus={pickupArea}
             onChange={(v) => setPickup({ postcode: v, lat: null, lon: null })}
             onSelect={(d) => d && setPickup((p) => ({ ...p, lat: d.latitude, lon: d.longitude }))} />
@@ -123,13 +123,22 @@ export default function HeroBookingForm() {
             </div>
           </div>
         ) : (
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
+            <div className="min-w-0">
               <label htmlFor="hero-date" className={label}><Calendar className="w-3.5 h-3.5 text-ember-500" /> Moving date</label>
-              <input id="hero-date" type="date" min={today || undefined} value={movingDate}
-                onChange={(e) => setMovingDate(e.target.value)} className="input-field" />
+              <div className="relative min-w-0">
+                <input id="hero-date" type="date" min={today || undefined} value={movingDate}
+                  onChange={(e) => setMovingDate(e.target.value)}
+                  className={`input-field date-field ${movingDate ? '' : 'date-empty'}`} />
+                {/* iOS Safari cannot show a placeholder on a date input, so show one while it is empty */}
+                {!movingDate && (
+                  <span aria-hidden="true" className="date-placeholder pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-400">
+                    Choose a date
+                  </span>
+                )}
+              </div>
             </div>
-            <div>
+            <div className="min-w-0">
               <label htmlFor="hero-time" className={label}><Clock className="w-3.5 h-3.5 text-ember-500" /> Preferred time</label>
               <select id="hero-time" value={preferredTime} onChange={(e) => setPreferredTime(e.target.value)}
                 disabled={!movingDate || sameDayClosed} className="input-field disabled:bg-ink-50 disabled:text-ink-400">
@@ -150,7 +159,7 @@ export default function HeroBookingForm() {
             Get my instant price <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition" />
           </button>
         )}
-        <p className="text-xs text-ink-500 text-center">No hidden fees · Transparent pricing · Takes about a minute</p>
+        <p className="text-xs text-ink-500 text-center pb-1">No hidden fees · Transparent pricing · Takes about a minute</p>
       </div>
     </form>
   );

@@ -1,11 +1,10 @@
 import Hero from '@/components/home/Hero';
 import ServicesSection from '@/components/home/ServicesSection';
-import WhyChooseUs from '@/components/home/WhyChooseUs';
 import ProcessSection from '@/components/home/ProcessSection';
 import Testimonials from '@/components/home/Testimonials';
 import CoverageAreas from '@/components/home/CoverageAreas';
 import FAQ from '@/components/home/FAQ';
-import CTABanner from '@/components/home/CTABanner';
+import HomeCTA from '@/components/home/HomeCTA';
 
 export const metadata = {
   // No brand in the string: the site template adds " | London Express Removals".
@@ -24,13 +23,12 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <ServicesSection />
-      <WhyChooseUs />
       <ProcessSection />
-      <Testimonials />
+      <ServicesSection />
       <CoverageAreas />
+      <Testimonials />
       <FAQ />
-      <CTABanner />
+      <HomeCTA />
     </>
   );
 }
