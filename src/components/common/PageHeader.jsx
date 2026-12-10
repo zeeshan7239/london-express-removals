@@ -6,7 +6,7 @@ export default function PageHeader({ eyebrow, title, subtitle, image = true }) {
       <div className="absolute inset-0 bg-grid-dark opacity-25 pointer-events-none" />
       {image ? (
         <div className="absolute inset-y-0 right-0 w-full lg:w-3/5 pointer-events-none select-none [mask-image:linear-gradient(to_left,black_35%,transparent_100%)]" aria-hidden="true">
-          <NextImage src="/hero-van.webp" alt="" fill sizes="(min-width: 1024px) 60vw, 100vw"
+          <NextImage src="/hero-1-van.webp" alt="" fill sizes="(min-width: 1024px) 60vw, 100vw"
             className="object-cover object-[60%_center] opacity-40 lg:opacity-60 " />
           <div className="absolute inset-0 bg-gradient-to-t from-ink-950/50 to-transparent" />
         </div>

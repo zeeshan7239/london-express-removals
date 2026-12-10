@@ -96,6 +96,29 @@ body {
   .date-placeholder { display: block; }
 }
 
+/* Hero background crossfade (CSS only). 18s loop, about 6s per photo, 1.2s fades.
+   Photo 1 is the permanent base layer in Hero.jsx, so there is never an empty frame.
+   Photo 2 fades in over it at 4.8s, photo 3 over photo 2 at 10.8s, then photo 3 fades
+   out at 16.8s to reveal photo 1 again. The animation only starts once the photos have
+   been mounted and loaded (class is-running, added by HeroBackdrop). */
+@keyframes hero-fade-b {
+  0%, 26.67% { opacity: 0; }
+  33.33%, 66.67% { opacity: 1; }
+  66.77%, 100% { opacity: 0; }
+}
+@keyframes hero-fade-c {
+  0%, 60% { opacity: 0; }
+  66.67%, 93.33% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.hero-fade { opacity: 0; }
+.hero-fade.is-running { animation-duration: 18s; animation-iteration-count: infinite; animation-timing-function: linear; }
+.hero-fade--b.is-running { animation-name: hero-fade-b; }
+.hero-fade--c.is-running { animation-name: hero-fade-c; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade.is-running { animation: none; opacity: 0; }
+}
+
 .bg-grid-dark {
   background-image:
     linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),

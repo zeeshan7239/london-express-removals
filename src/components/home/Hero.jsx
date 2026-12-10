@@ -3,8 +3,10 @@ import NextImage from 'next/image';
 import { Phone, MessageCircle, PoundSterling, Clock, Check } from 'lucide-react';
 import { siteConfig } from '@/lib/utils/siteConfig';
 import HeroBookingForm from './HeroBookingForm';
+import HeroBackdrop from './HeroBackdrop';
 
-// Hero background photo (in /public). Replace the file to change it.
+// Hero background photo 1 (in /public): always visible, the LCP image. Photos 2 and 3
+// fade over it later (see HeroBackdrop). Replace the files to change them.
 const HERO_VAN_SRC = '/hero-1-van.webp';
 
 const chips = ['House moves', 'Flat moves', 'Office moves', 'Man and van'];
@@ -20,8 +22,12 @@ export default function Hero() {
       <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
         <NextImage src={HERO_VAN_SRC} alt="" fill priority quality={70} sizes="100vw"
           className="object-cover object-[35%_center] lg:object-center" />
-        {/* Dark overlay so text and form stay readable; lower the numbers to show more of the image */}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink-950/95 via-ink-950/75 to-ink-950/40" />
+        {/* Photos 2 and 3: mounted after the page has loaded, never in the first paint */}
+        <HeroBackdrop />
+        {/* Dark overlay so text and form stay readable; lower the numbers to show more of the image.
+            Phones: flat and stronger, because the text spans the full width. */}
+        <div className="absolute inset-0 bg-ink-950/80 lg:hidden" />
+        <div className="absolute inset-0 hidden lg:block bg-gradient-to-r from-ink-950/95 via-ink-950/75 to-ink-950/40" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink-950/60 via-transparent to-transparent" />
       </div>
 
